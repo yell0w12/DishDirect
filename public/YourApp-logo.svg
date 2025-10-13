@@ -1,0 +1,106 @@
+<!-- Food Ordering App Logo — dark gray badge + hamburger icon -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-labelledby="logoTitle logoDesc"
+     width="720" height="200"
+     style="
+       --brand:#000000;           /* black badge */
+       --brand-2:#000000;         /* black edge */
+       --ink:#111827;             /* wordmark */
+       --ink-muted:#6b7280;       /* tagline */
+       /* Icon palette */
+       --bun:#f6d59e;
+       --bun-shade:#e9c17b;
+       --sesame:#fff4d6;
+       --lettuce:#38b24a;
+       --patty:#7a3f2a;
+       --cheese:#f8c847;
+       --plate:#00000020;
+       --shadow:rgba(0,0,0,.18);
+     ">
+  <title id="logoTitle">DishDirect — food ordering</title>
+  <desc id="logoDesc">Rounded dark gray square with a hamburger icon centered, plus a bold wordmark.</desc>
+
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg{ --ink:#f9fafb; --ink-muted:#d1d5db; --shadow:rgba(0,0,0,.35); }
+    }
+    .icon{ transition: transform .25s ease, filter .25s ease; }
+    @media (prefers-reduced-motion: no-preference) {
+      .icon:hover{ transform: translateY(-2px); filter: drop-shadow(0 6px 12px var(--shadow)); }
+    }
+  </style>
+
+  <defs>
+    <!-- Dark gray subtle gradient -->
+    <linearGradient id="badgeGrad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="var(--brand)"/>
+      <stop offset="1" stop-color="var(--brand-2)"/>
+    </linearGradient>
+
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="var(--shadow)"/>
+    </filter>
+
+    <!-- Icon symbol -->
+    <symbol id="mark" viewBox="0 0 128 128">
+      <!-- Badge -->
+      <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#badgeGrad)"/>
+
+      <!-- Hamburger (centered) -->
+      <!-- Top bun -->
+      <path d="M24 62c0-16 17-30 40-30s40 14 40 30v2H24z"
+            fill="var(--bun)"/>
+      <!-- Bun shading -->
+      <path d="M24 62c0-16 17-30 40-30 17 0 31 6 38 16-6-13-23-24-38-24-23 0-40 14-40 30v8z"
+            fill="var(--bun-shade)" opacity=".25"/>
+
+      <!-- Sesame seeds -->
+      <g fill="var(--sesame)">
+        <ellipse cx="48" cy="44" rx="2.2" ry="1.4" transform="rotate(-12 48 44)"/>
+        <ellipse cx="60" cy="40" rx="2.1" ry="1.3" transform="rotate(8 60 40)"/>
+        <ellipse cx="72" cy="43" rx="2" ry="1.2" transform="rotate(-6 72 43)"/>
+        <ellipse cx="86" cy="47" rx="2.2" ry="1.3" transform="rotate(14 86 47)"/>
+        <ellipse cx="36" cy="50" rx="2" ry="1.2" transform="rotate(12 36 50)"/>
+        <ellipse cx="98" cy="52" rx="2" ry="1.2" transform="rotate(-10 98 52)"/>
+      </g>
+
+      <!-- Lettuce (wavy) -->
+      <path d="M28 70c5 4 10 4 15 0 5 4 10 4 15 0 5 4 10 4 15 0 5 4 10 4 15 0 5 4 10 4 12 3v5H28v-5c2 1 7 1 0 0z"
+            fill="var(--lettuce)"/>
+
+      <!-- Cheese slice (slight droop) -->
+      <path d="M32 77h64l-8 10-8-6-8 6-8-6-8 6-8-6-8 6z"
+            fill="var(--cheese)"/>
+
+      <!-- Patty -->
+      <rect x="24" y="82" width="80" height="12" rx="6" fill="var(--patty)"/>
+
+      <!-- Bottom bun -->
+      <rect x="28" y="96" width="72" height="12" rx="6" fill="var(--bun)"/>
+
+      <!-- Plate shadow for depth -->
+      <rect x="32" y="112" width="64" height="6" rx="3" fill="var(--plate)"/>
+    </symbol>
+
+    <!-- Wordmark symbol (edit text to rename) -->
+    <symbol id="wordmark" viewBox="0 0 520 120">
+      <text x="0" y="62"
+            font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial"
+            font-size="64" font-weight="800" fill="var(--ink)" stroke="white" stroke-width="1" letter-spacing="0.2">
+        DishDirect
+      </text>
+      <text x="2" y="102"
+            font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial"
+            font-size="20" font-weight="600" fill="white" letter-spacing="0.6">
+        order fast • eat happy
+      </text>
+    </symbol>
+  </defs>
+
+  <!-- Composition -->
+  <g transform="translate(24,36)" class="icon" filter="url(#soft)">
+    <use href="#mark" width="128" height="128"/>
+  </g>
+  <g transform="translate(180,44)">
+    <use href="#wordmark" width="520" height="120"/>
+  </g>
+</svg>
